@@ -1,23 +1,39 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
+  <title>My Documentation</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Topological Data Anaylsis</title>
-  <link rel="stylesheet" href="https://jsdelivr.net">
+  <!-- Dark theme similar to your screenshot -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify-themeable@0/dist/css/theme-simple-dark.css">
+  <style>
+    :root {
+      --theme-color: #7da2d6;
+      --sidebar-width: 18rem;
+    }
+  </style>
 </head>
 <body>
-  <div id="app"></div>
+  <div id="app">Loading...</div>
   <script>
     window.$docsify = {
-      name: 'Topological Data Analysis',
-      subMaxLevel: 3,
-      auto2top: true,
-      search: 'auto'
+      name: 'My Project Title',   // Title at the top of the sidebar
+      repo: '',                   // Optional: 'username/repo-name' for a GitHub corner link
+      loadSidebar: false,
+      subMaxLevel: 3,             // Auto-generates clickable index up to ### headings
+      auto2top: true,             // Scrolls to top when clicking a section
+      search: {
+        placeholder: 'Search...',
+        noData: 'No results found.'
+      }
     }
   </script>
-  <script src="https://jsdelivr.net"></script>
-  <script src="https://jsdelivr.net"></script>
-  <script src="https://jsdelivr.net"></script>
+  <!-- Docsify core -->
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4"></script>
+  <!-- Search plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+  <!-- LaTeX / Math support (optional, remove if you don't use math) -->
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-latex@0"></script>
 </body>
 </html>
