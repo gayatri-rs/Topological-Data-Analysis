@@ -233,7 +233,33 @@ Here also we ontain 2 separated components.
 The dramatic difference happens because Mapper acts like a camera, and the filter (lens) function can be thought of as literal filters that extract different features. Depending on which lens you choose, Mapper highlights different topological features of the exact same data.
 
 ### Filters
-So the next question would be how to tell which filters extract what features? 
+So the next question would be what are different types of filter functions and how to tell which filters extract what features? 
+
+Lrt us first understand the properties that makes a function filter fucntion:
+
+A filter function is simply a map $f: X \to \mathbb{R}^d$ that turns each complicated data point into a clean 1D number (like height), a 2D pair, or a 3D coordinate so Mapper knows how to organize the data into overlapping slices.
+
+**Key Properties of Filter Functions**
+
+* **Continuity** (Smoothness): Points that are close to each other in the original dataset should get similar scores. If two neighboring points suddenly get wildly different numbers, Mapper will drop them into distant slices and accidentally rip apart shapes that are actually connected.We start with a continuous real-valued function $f: X \to \mathbb{R}^d$ and cover the output space $\mathbb{R}^d$ with a collection of overlapping open intervals or boxes $\mathcal{U} = \{U_i\}$. Mapper then pulls those intervals back into the original dataset to form the pullback cover $\{f^{-1}(U_i)\}$.   Because $f$ is continuous, every preimage $f^{-1}(U_i)$ is guaranteed to be a well-behaved open set in $X$. This ensures that the pullback cover legitimately covers $X$ without introducing artificial tears, which is the prerequisite for applying the Nerve Theorem—the theorem proving that the simplified network (nerve) built from overlapping sets actually preserves the true topological shape of the original space.
+
+* Low-Dimensional, Real-Valued Output: No matter how massive the original dataset is (whether it has 10 features or 20,000), the filter always outputs simple real numbers—usually just 1 or 2 values per point. This makes it easy to divide the output range into overlapping intervals or boxes.
+
+**So does this mean any real valuud continous function _can_ be a filter function!?**
+
+From a  mathematical prespective , YES!. But when are dealing with practical real world problem, picking any random real valued function may not be in the best insterest.
+
+For example, I can pick a constant function. Continous check. Real valued, check. Following the algorithm, all the data points will be mapped to a single constant. We only have 1 bin, containing all the points, in which we apply clustering algorithm. This is no different from ordinary clustering of raw dataset. It's not practical.
+
+Even if not practical let us work some "crazy" filter functions
+
+The first example is that of an 8 figure, or two circles touching at a single point. The filter functions tried out are:
+1. Projection onto Y-axis, ie Baseline Height 
+2. Radius of a circle, sqrt(x^2+y^2)
+3. Hyperbolic: $f(x,y) = xy$
+4. Wave: $f(x,y) = \sin(2y) + x^2$
+<img width="1990" height="390" alt="66d5f389-5f39-4983-aa8d-977901b80cea" src="https://github.com/user-attachments/assets/733587cb-320a-4676-a262-35fd5f2388fb" />
+
 
 To understand which filter extracts which feature, we need to look at how the filter value changes as we move across our data. When Mapper slices data, it groups points with the same filter value together. This creates a simple rule of thumb: a filter preserves features that move across its slices, and collapses features that stay inside a single slice.
 
